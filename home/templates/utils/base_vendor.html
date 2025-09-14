@@ -1,0 +1,211 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>BookMyStay - Hotel Management</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.7/dist/css/bootstrap.min.css" rel="stylesheet" integrity="sha384-LN+7fdVzj6u52u30Kp6M/trliBMCMKTyK833zpbD+pXdCLuTusPj697FH4R/5mcr" crossorigin="anonymous">
+    
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap');
+        
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Inter', sans-serif !important;
+            background: linear-gradient(135deg, rgb(237, 235, 235) 0%, #c8d6e5 100%) !important;
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+        }
+
+        /* Animated background patterns */
+        body::before {
+            content: '';
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-image: 
+                radial-gradient(circle at 25% 25%, rgba(255, 255, 255, 0.3) 0%, transparent 50%),
+                radial-gradient(circle at 75% 75%, rgba(255, 255, 255, 0.2) 0%, transparent 50%);
+            z-index: 0;
+            pointer-events: none;
+            animation: floatPattern 20s ease-in-out infinite;
+        }
+
+        body::after {
+            content: '';
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-image: 
+                radial-gradient(circle at 10% 80%, rgba(52, 152, 219, 0.05) 0%, transparent 30%),
+                radial-gradient(circle at 90% 20%, rgba(52, 152, 219, 0.03) 0%, transparent 40%);
+            z-index: 0;
+            pointer-events: none;
+            animation: floatShapes 15s ease-in-out infinite reverse;
+        }
+
+        @keyframes floatPattern {
+            0%, 100% { 
+                transform: translateY(0px) rotate(0deg);
+                opacity: 1;
+            }
+            25% { 
+                transform: translateY(-10px) rotate(1deg);
+                opacity: 0.8;
+            }
+            50% { 
+                transform: translateY(-15px) rotate(0deg);
+                opacity: 1;
+            }
+            75% { 
+                transform: translateY(-5px) rotate(-1deg);
+                opacity: 0.9;
+            }
+        }
+
+        @keyframes floatShapes {
+            0%, 100% { 
+                transform: translateX(0px) translateY(0px);
+            }
+            33% { 
+                transform: translateX(10px) translateY(-8px);
+            }
+            66% { 
+                transform: translateX(-5px) translateY(-12px);
+            }
+        }
+
+        /* Floating particles */
+        .floating-particles {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            z-index: 1;
+        }
+
+        .particle {
+            position: absolute;
+            width: 3px;
+            height: 3px;
+            background: rgba(52, 152, 219, 0.4);
+            border-radius: 50%;
+            animation: floatUp 20s linear infinite;
+        }
+
+        .particle:nth-child(1) { left: 10%; animation-duration: 25s; animation-delay: 0s; }
+        .particle:nth-child(2) { left: 20%; animation-duration: 20s; animation-delay: 2s; }
+        .particle:nth-child(3) { left: 30%; animation-duration: 22s; animation-delay: 4s; }
+        .particle:nth-child(4) { left: 40%; animation-duration: 18s; animation-delay: 1s; }
+        .particle:nth-child(5) { left: 50%; animation-duration: 24s; animation-delay: 3s; }
+        .particle:nth-child(6) { left: 60%; animation-duration: 21s; animation-delay: 5s; }
+        .particle:nth-child(7) { left: 70%; animation-duration: 19s; animation-delay: 2.5s; }
+        .particle:nth-child(8) { left: 80%; animation-duration: 23s; animation-delay: 1.5s; }
+
+        @keyframes floatUp {
+            0% {
+                transform: translateY(100vh) translateX(0px);
+                opacity: 0;
+            }
+            10%, 90% {
+                opacity: 0.6;
+            }
+            50% {
+                transform: translateY(50vh) translateX(20px);
+                opacity: 0.8;
+            }
+            100% {
+                transform: translateY(-10vh) translateX(-20px);
+                opacity: 0;
+            }
+        }
+
+        /* Content wrapper */
+        .content-wrapper {
+            flex: 1; /* Push footer down if content is short */
+            position: relative;
+            z-index: 10;
+        }
+
+        /* Enhanced footer */
+        .footer-enhanced {
+            background: rgba(33, 37, 41, 0.95) !important;
+            backdrop-filter: blur(10px);
+            border-top: 3px solid #3498db;
+            box-shadow: 0 -5px 20px rgba(0, 0, 0, 0.1);
+            animation: footerGlow 8s ease-in-out infinite;
+        }
+
+        @keyframes footerGlow {
+            0%, 100% { 
+                border-top-color: #3498db;
+            }
+            50% { 
+                border-top-color: #2980b9;
+            }
+        }
+
+        .footer-text {
+            font-weight: 500;
+            letter-spacing: 0.5px;
+            background: linear-gradient(45deg, #ffffff, #ecf0f1);
+            background-clip: text;
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            text-shadow: 0 1px 2px rgba(0, 0, 0, 0.1);
+        }
+
+        /* Responsive adjustments */
+        @media (max-width: 768px) {
+            .content-wrapper {
+                min-height: calc(100vh - 70px);
+            }
+        }
+    </style>
+  </head>
+  <body>
+    <!-- Floating particles for motion -->
+    <div class="floating-particles">
+        <div class="particle"></div>
+        <div class="particle"></div>
+        <div class="particle"></div>
+        <div class="particle"></div>
+        <div class="particle"></div>
+        <div class="particle"></div>
+        <div class="particle"></div>
+        <div class="particle"></div>
+    </div>
+
+    <div class="content-wrapper">
+        <div>
+            {% include 'utils/nav_vendor.html' %}
+        </div>
+        
+        {% block start %}
+        {% endblock %}
+    </div>
+
+    <!-- Sticky footer -->
+    <footer class="footer-enhanced bg-dark p-3 mt-5">
+        <p class="text-center footer-text mb-0">
+            All rights reserved 2024 BookMyStay |
+            <a href="{% url 'login_vendor'%}">Vendor Login</a> | 
+            <a href="{% url 'register_vendor'%}">Vendor Register</a>
+        </p>
+    </footer>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.7/dist/js/bootstrap.bundle.min.js" integrity="sha384-ndDqU0Gzau9qJ1lfW4pNLlhNTkCfHzAVBReH9diLvhNTkCfHzAVBReH9diLvGRem5+R9g2FzA8ZGN954O5Q" crossorigin="anonymous"></script>
+  </body>
+</html>

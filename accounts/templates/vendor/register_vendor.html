@@ -1,0 +1,153 @@
+{% extends 'utils/base.html' %}
+
+{% block start %}
+<style>
+    .register-section {
+        min-height: calc(100vh - 160px);
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        padding: 1rem;
+        margin-top: 80px;
+    }
+
+    .register-container-enhanced {
+        background: rgba(255, 255, 255, 0.98);
+        backdrop-filter: blur(20px);
+        border-radius: 20px;
+        box-shadow: 0 25px 60px rgba(0, 0, 0, 0.15);
+        border: 1px solid rgba(255, 255, 255, 0.3);
+        padding: 2rem;
+        width: 100%;
+        max-width: 450px; /* same as login */
+        position: relative;
+        animation: gentleBob 8s ease-in-out infinite, slideInRight 0.8s ease-out;
+    }
+
+    @keyframes gentleBob {
+        0%, 100% { transform: translateY(0px); }
+        50% { transform: translateY(-8px); }
+    }
+
+    @keyframes slideInRight {
+        from { opacity: 0; transform: translateX(50px); }
+        to { opacity: 1; transform: translateX(0); }
+    }
+
+    .register-header-enhanced {
+        text-align: center;
+        margin-bottom: 1.5rem;
+    }
+
+    .register-title {
+        color: #2c3e50;
+        font-size: 1.6rem;
+        font-weight: 700;
+        margin-bottom: 0.5rem;
+        background: linear-gradient(135deg, #2c3e50 0%, #3498db 100%);
+        background-clip: text;
+        -webkit-background-clip: text;
+        -webkit-text-fill-color: transparent;
+    }
+
+    .form-group-enhanced {
+        margin-bottom: 1rem;
+    }
+
+    .form-label-enhanced {
+        display: block;
+        margin-bottom: 0.4rem;
+        font-size: 0.9rem;
+        font-weight: 600;
+    }
+
+    .form-control-enhanced {
+        width: 100%;
+        padding: 0.5rem 0.7rem;
+        border: 1.5px solid #e1e8ed;
+        border-radius: 8px;
+        font-size: 0.85rem;
+    }
+
+    .btn-register-enhanced {
+        width: 100%;
+        background: linear-gradient(135deg, #3498db 0%, #2980b9 100%);
+        color: white;
+        padding: 0.7rem 1rem;
+        border: none;
+        border-radius: 8px;
+        font-size: 0.9rem;
+        font-weight: 500;
+        cursor: pointer;
+        margin-bottom: 0.8rem;
+    }
+
+    .signin-link-enhanced {
+        text-align: center;
+        color: #7f8c8d;
+        font-size: 0.9rem;
+    }
+
+    .signin-link-enhanced a {
+        color: #3498db;
+        text-decoration: none;
+        font-weight: 700;
+    }
+</style>
+
+<div class="container-fluid">
+    <div class="row">
+        <div class="col-12">
+            <div class="register-section">
+                <div class="register-container-enhanced">
+                    <div class="register-header-enhanced">
+                        <h1 class="register-title">Create Your  Vendor Account</h1>
+                    </div>
+
+                    <form method="post">
+                         {% include 'utils/alerts.html' %}
+                        {% csrf_token %}
+
+                        <div class="form-group-enhanced">
+                            <label class="form-label-enhanced">First Name</label>
+                            <input type="text" name="first_name" class="form-control-enhanced" required placeholder="Enter your first name">
+                        </div>
+
+                        <div class="form-group-enhanced">
+                            <label class="form-label-enhanced">Last Name</label>
+                            <input type="text" name="last_name" class="form-control-enhanced" required placeholder="Enter your last name">
+                        </div>
+
+                        <div class="form-group-enhanced">
+                            <label class="form-label-enhanced">Business name</label>
+                            <input type="text" name="business_name" class="form-control-enhanced" required placeholder="Enter your business name ">
+                        </div>
+
+                        <div class="form-group-enhanced">
+                            <label class="form-label-enhanced">Email Address</label>
+                            <input type="email" name="email" class="form-control-enhanced" required placeholder="Enter your email">
+                        </div>
+                        <div class="form-group-enhanced">
+                            <label class="form-label-enhanced">Phone Number</label>
+                            <input type="tel" name="phone_number" class="form-control-enhanced" required placeholder="Enter your phone number">
+                        </div>
+
+                        <div class="form-group-enhanced">
+                            <label class="form-label-enhanced">Password</label>
+                            <input type="password" name="password" class="form-control-enhanced" required placeholder="Enter your password">
+                        </div>
+
+                        <button type="submit" class="btn-register-enhanced">
+                            Register Now
+                        </button>
+                    </form>
+
+                    <div class="signin-link-enhanced">
+                        Already have an account? <a href="{% url 'login_vendor' %}">Sign In</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

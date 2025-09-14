@@ -1,0 +1,209 @@
+<style>
+/* Additional navbar styles that work with Bootstrap */
+.enhanced-navbar {
+    background: rgba(255, 255, 255, 0.95) !important;
+    backdrop-filter: blur(15px);
+    border-bottom: 1px solid rgba(0, 0, 0, 0.08);
+    box-shadow: 0 4px 25px rgba(0, 0, 0, 0.1);
+    animation: navbarFloat 12s ease-in-out infinite;
+    transition: all 0.3s ease;
+}
+
+@keyframes navbarFloat {
+    0%, 100% { 
+        transform: translateY(0px);
+        box-shadow: 0 4px 25px rgba(0, 0, 0, 0.1);
+    }
+    50% { 
+        transform: translateY(-2px);
+        box-shadow: 0 8px 35px rgba(0, 0, 0, 0.15);
+    }
+}
+
+.navbar-brand-enhanced {
+    font-family: 'Inter', sans-serif !important;
+    font-size: 1.8rem !important;
+    font-weight: 700 !important;
+    color: #2c3e50 !important;
+    letter-spacing: -0.5px;
+    transition: all 0.3s ease;
+    text-decoration: none !important;
+}
+
+.navbar-brand-enhanced:hover {
+    color: #3498db !important;
+    transform: scale(1.05);
+}
+
+.navbar-nav-enhanced .nav-link {
+    color: #2c3e50 !important;
+    font-weight: 500 !important;
+    font-size: 0.95rem !important;
+    margin: 0 0.5rem;
+    padding: 0.5rem 1rem !important;
+    position: relative;
+    transition: all 0.3s ease;
+    border-radius: 6px;
+}
+
+.navbar-nav-enhanced .nav-link::after {
+    content: '';
+    position: absolute;
+    bottom: 0;
+    left: 50%;
+    width: 0;
+    height: 2px;
+    background: #3498db;
+    transition: all 0.3s ease;
+    transform: translateX(-50%);
+}
+
+.navbar-nav-enhanced .nav-link:hover {
+    color: #3498db !important;
+    background: rgba(52, 152, 219, 0.05);
+    transform: translateY(-2px);
+}
+
+.navbar-nav-enhanced .nav-link:hover::after {
+    width: 80%;
+}
+
+.navbar-nav-enhanced .nav-link.active {
+    color: #3498db !important;
+    background: rgba(52, 152, 219, 0.1);
+}
+
+.navbar-nav-enhanced .nav-link.active::after {
+    width: 80%;
+}
+
+/* Mobile toggler enhancement */
+.navbar-toggler-enhanced {
+    border: none !important;
+    padding: 0.25rem 0.5rem;
+    font-size: 1.2rem;
+    background: rgba(52, 152, 219, 0.1);
+    border-radius: 6px;
+    transition: all 0.3s ease;
+}
+
+.navbar-toggler-enhanced:hover {
+    background: rgba(52, 152, 219, 0.2);
+    transform: scale(1.1);
+}
+
+.navbar-toggler-enhanced:focus {
+    box-shadow: 0 0 0 3px rgba(52, 152, 219, 0.25);
+}
+
+/* Responsive improvements */
+@media (max-width: 991px) {
+    .navbar-nav-enhanced {
+        background: rgba(255, 255, 255, 0.98);
+        border-radius: 10px;
+        padding: 1rem;
+        margin-top: 1rem;
+        box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+    }
+    
+    .navbar-nav-enhanced .nav-link {
+        margin: 0.2rem 0;
+        text-align: center;
+    }
+}
+</style>
+
+<nav class="navbar navbar-expand-lg enhanced-navbar fixed-top">
+    <div class="container">
+        <a class="navbar-brand navbar-brand-enhanced" href="#">
+            BookMyStay
+        </a>
+        
+        <button class="navbar-toggler navbar-toggler-enhanced" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav" aria-controls="navbarNav" aria-expanded="false" aria-label="Toggle navigation">
+            <span class="navbar-toggler-icon"></span>
+        </button>
+        
+        <div class="collapse navbar-collapse" id="navbarNav">
+            <ul class="navbar-nav navbar-nav-enhanced ms-auto">
+                <li class="nav-item">
+                    <a class="nav-link" href="#">Home</a>
+                </li>
+                <li class="nav-item">
+                    <a class="nav-link" href="#">Properties</a>
+                </li>
+                <li class="nav-item">
+                    <a class="nav-link" href="#">Reservations</a>
+                </li>
+                <li class="nav-item">
+                    <a class="nav-link" href="#">Reports</a>
+                </li>
+                <li class="nav-item">
+                    <a class="nav-link" href="#">Support</a>
+                </li>
+                <li class="nav-item">
+                    <a class="nav-link" href="{% url 'login' %}">login</a>
+                </li>
+                <li class="nav-item">
+                    <a class="nav-link" href="{% url 'register' %}">Register</a>
+                </li>
+            </ul>
+        </div>
+    </div>
+</nav>
+
+<script>
+// Enhanced navigation functionality
+document.addEventListener('DOMContentLoaded', function() {
+    // Active page highlighting
+    const navLinks = document.querySelectorAll('.navbar-nav-enhanced .nav-link');
+    
+    navLinks.forEach(link => {
+        link.addEventListener('click', function(e) {
+            // Remove active class from all links
+            navLinks.forEach(l => l.classList.remove('active'));
+            // Add active class to clicked link
+            this.classList.add('active');
+        });
+    });
+
+    // Navbar background change on scroll
+    window.addEventListener('scroll', function() {
+        const navbar = document.querySelector('.enhanced-navbar');
+        if (window.scrollY > 50) {
+            navbar.style.background = 'rgba(255, 255, 255, 0.98)';
+            navbar.style.boxShadow = '0 4px 30px rgba(0, 0, 0, 0.15)';
+        } else {
+            navbar.style.background = 'rgba(255, 255, 255, 0.95)';
+            navbar.style.boxShadow = '0 4px 25px rgba(0, 0, 0, 0.1)';
+        }
+    });
+
+    // Smooth collapse animation
+    const navbarToggler = document.querySelector('.navbar-toggler-enhanced');
+    const navbarCollapse = document.querySelector('.navbar-collapse');
+    
+    navbarToggler.addEventListener('click', function() {
+        setTimeout(() => {
+            if (navbarCollapse.classList.contains('show')) {
+                navbarCollapse.style.animation = 'slideDown 0.3s ease-out';
+            }
+        }, 10);
+    });
+});
+
+// Add slide down animation
+const style = document.createElement('style');
+style.textContent = `
+    @keyframes slideDown {
+        from {
+            opacity: 0;
+            transform: translateY(-10px);
+        }
+        to {
+            opacity: 1;
+            transform: translateY(0);
+        }
+    }
+`;
+document.head.appendChild(style);
+</script>

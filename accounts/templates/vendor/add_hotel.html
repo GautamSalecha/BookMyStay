@@ -1,0 +1,289 @@
+{% extends 'utils/base.html' %}
+
+{% block start %}
+    <style>
+        /* Scope everything to .hotel-form-page */
+        .hotel-form-page {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+            background: linear-gradient(135deg, #f5f7fa 0%, #c3cfe2 100%);
+            min-height: 100vh;
+            padding: 40px 20px;
+        }
+
+        .hotel-form-page .container {
+            background: white;
+            border-radius: 10px;
+            box-shadow: 0 8px 25px rgba(0, 0, 0, 0.1);
+            padding: 40px;
+            width: 100%;
+            max-width: 800px;
+            margin: 40px auto;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .hotel-form-page .container::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 4px;
+            background: linear-gradient(90deg, #4A90E2, #357ABD);
+        }
+
+        .hotel-form-page .form-header {
+            margin-bottom: 30px;
+            border-bottom: 2px solid #f0f0f0;
+            padding-bottom: 20px;
+        }
+
+        .hotel-form-page .form-title {
+            color: #4A90E2;
+            font-size: 26px;
+            font-weight: 600;
+            margin-bottom: 8px;
+        }
+
+        .hotel-form-page .form-subtitle {
+            color: #666;
+            font-size: 14px;
+        }
+
+        .hotel-form-page .form-row {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 24px;
+            margin-bottom: 24px;
+        }
+
+        .hotel-form-page .form-group {
+            margin-bottom: 20px;
+        }
+
+        .hotel-form-page .form-label {
+            display: block;
+            margin-bottom: 6px;
+            font-weight: 500;
+            color: #333;
+            font-size: 14px;
+        }
+
+        .hotel-form-page .form-input,
+        .hotel-form-page textarea,
+        .hotel-form-page select {
+            width: 100%;
+            padding: 12px 14px;
+            border: 2px solid #e1e5e9;
+            border-radius: 8px;
+            font-size: 15px;
+            transition: all 0.3s ease;
+            background-color: #f8f9fa;
+        }
+
+        .hotel-form-page .form-input:focus,
+        .hotel-form-page textarea:focus,
+        .hotel-form-page select:focus {
+            outline: none;
+            border-color: #4A90E2;
+            background-color: white;
+            box-shadow: 0 0 0 3px rgba(74, 144, 226, 0.1);
+        }
+
+        /* Dropdown styling */
+        .hotel-form-page select {
+            background-color: #fff;
+            cursor: pointer;
+            color: #000;
+        }
+
+        /* ✅ Selected amenities display box */
+        .selected-box {
+            margin-top: 10px;
+            display: flex;
+            flex-wrap: wrap;
+            gap: 8px;
+        }
+
+        .selected-box .tag {
+            background: #4A90E2;
+            color: white;
+            padding: 6px 12px;
+            border-radius: 20px;
+            font-size: 14px;
+            display: flex;
+            align-items: center;
+            gap: 6px;
+        }
+
+        .selected-box .tag button {
+            background: transparent;
+            border: none;
+            color: white;
+            font-size: 14px;
+            cursor: pointer;
+        }
+
+        .hotel-form-page .price-group {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 16px;
+        }
+
+        .hotel-form-page .btn-primary {
+            width: 100%;
+            background: linear-gradient(135deg, #4A90E2 0%, #357ABD 100%);
+            color: white;
+            border: none;
+            padding: 14px;
+            border-radius: 8px;
+            font-size: 16px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            margin-top: 8px;
+        }
+
+        .hotel-form-page .btn-primary:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 8px 25px rgba(74, 144, 226, 0.3);
+        }
+
+        .hotel-form-page .btn-secondary {
+            width: 100%;
+            background: transparent;
+            color: #4A90E2;
+            border: 2px solid #4A90E2;
+            padding: 12px;
+            border-radius: 8px;
+            font-size: 16px;
+            font-weight: 500;
+            cursor: pointer;
+            margin-top: 12px;
+            transition: all 0.3s ease;
+        }
+
+        .hotel-form-page .btn-secondary:hover {
+            background: #4A90E2;
+            color: white;
+        }
+
+        @media (max-width: 600px) {
+            .hotel-form-page .form-row {
+                grid-template-columns: 1fr;
+            }
+            .hotel-form-page .container {
+                padding: 20px;
+            }
+        }
+    </style>
+
+    <div class="hotel-form-page">
+        <div class="container">
+            <div class="form-header">
+                <h1 class="form-title">Add New Hotel</h1>
+                <p class="form-subtitle">Add a new property to your inventory</p>
+            </div>
+
+            <form method="POST">
+                {% include 'utils/alerts.html' %}
+                {% csrf_token %}
+                
+                <div class="form-row">
+                    <div class="form-group">
+                        <label for="hotelName" class="form-label">Hotel Name</label>
+                        <input type="text" id="hotelName" name="hotel_name" class="form-input" placeholder="Enter hotel name" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="location" class="form-label">Location</label>
+                        <input type="text" id="location" name="hotel_location" class="form-input" placeholder="Enter hotel location" required>
+                    </div>
+                </div>
+
+                <!-- Hotel Description -->
+                <div class="form-group">
+                    <label for="description" class="form-label">Hotel Description</label>
+                    <textarea id="description" name="hotel_disciption" rows="4" class="form-input" placeholder="Write a short description about the hotel"></textarea>
+                </div>
+
+                <!-- Hotel Amenities -->
+                <div class="form-group">
+                    <label for="ameneties" class="form-label">Hotel Amenities</label>
+
+                    <!-- Single select (easy click, no Ctrl needed) -->
+                    <select id="ameneties" class="form-input">
+                        <option value="">-- Select an amenity --</option>
+                        {% for amenity in ameneties %}
+                            <option value="{{ amenity.id }}">{{ amenity.a_name }}</option>
+                        {% endfor %}
+                    </select>
+
+                    <!-- Hidden multiple select to submit to Django -->
+                    <select name="ameneties" id="hidden-amenities" multiple style="display:none;"></select>
+
+                    <!-- Tags -->
+                    <div id="selected-amenities" class="selected-box"></div>
+                </div>
+
+                <!-- Pricing -->
+                <div class="form-group">
+                    <label class="form-label">Pricing Details</label>
+                    <div class="price-group">
+                        <input type="number" id="hotelPrice" name="hotel_price" class="form-input" placeholder="Regular Price" min="0" required>
+                        <input type="number" id="offerPrice" name="hotel_offer_price" class="form-input" placeholder="Offer Price" min="0">
+                    </div>
+                </div>
+
+                <button type="submit" class="btn-primary">Add Hotel</button>
+                <button type="reset" class="btn-secondary">Clear Form</button>
+            </form>
+        </div>
+    </div>
+
+    <script>
+    document.addEventListener("DOMContentLoaded", function () {
+        const selectBox = document.getElementById("ameneties");
+        const hiddenSelect = document.getElementById("hidden-amenities");
+        const selectedContainer = document.getElementById("selected-amenities");
+
+        function addAmenity(value, text) {
+            // Prevent duplicates
+            if ([...hiddenSelect.options].some(opt => opt.value === value)) return;
+
+            // Add hidden option
+            const opt = document.createElement("option");
+            opt.value = value;
+            opt.selected = true;
+            hiddenSelect.appendChild(opt);
+
+            // Show tag
+            const tag = document.createElement("div");
+            tag.className = "tag";
+            tag.innerHTML = `
+                ${text}
+                <button type="button" data-value="${value}">&times;</button>
+            `;
+            selectedContainer.appendChild(tag);
+        }
+
+        // When user selects from dropdown
+        selectBox.addEventListener("change", function () {
+            const value = this.value;
+            const text = this.options[this.selectedIndex].text;
+            if (value) addAmenity(value, text);
+            this.value = ""; // reset dropdown
+        });
+
+        // Remove tag + hidden option
+        selectedContainer.addEventListener("click", function (e) {
+            if (e.target.tagName === "BUTTON") {
+                const value = e.target.dataset.value;
+                [...hiddenSelect.options].forEach(opt => {
+                    if (opt.value === value) opt.remove();
+                });
+                e.target.parentElement.remove();
+            }
+        });
+    });
+    </script>
+{% endblock %}
